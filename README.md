@@ -1,144 +1,166 @@
-# HỆ THỐNG ĐẶT VÉ MÁY BAY
-## Flight Booking System - Requirements Documentation
+# FLIGHT BOOKING SYSTEM
 
 ---
 
-## 📋 Tổng Quan
+## 📋 Overview
 
-Dự án này tìm hiểu về một **hệ thống đặt vé máy bay trực tuyến**. Tài liệu bao gồm các yêu cầu chi tiết về kinh doanh, phần mềm, và thiết kế giao diện.
+This project explores an **online flight booking system**. The documentation covers detailed business requirements, software requirements, and interface design.
+> ⚠️ **Disclaimer:** This is a simulated project created for learning and portfolio purposes only. All personas, metrics, business rules, and figures (e.g., conversion rate, commission, uptime targets) are assumptions and are not based on a real company or real data. The system is not affiliated with any airline or booking platform.
 
-### 🎯 Mục Tiêu Dự Án
+### 🎯 Project Goals
 
-- ✅ Giảm thời gian tìm kiếm vé từ **30 phút -> 10 phút**
-- ✅ Tăng tỷ lệ chuyển đổi lên **40%**
-- ✅ Hỗ trợ **1000+ người dùng** cùng lúc
-- ✅ Duy trì **99.9% uptime**
-- ✅ Tạo doanh thu thông qua **hoa hồng 2-5%/đặt vé**
+- ✅ Reduce ticket search time from **30 minutes -> 10 minutes**
+- ✅ Increase the conversion rate by **40%**
+- ✅ Support **1000+ concurrent users**
+- ✅ Maintain **99.9% uptime**
+- ✅ Generate revenue through a **2-5% commission per booking**
 
 ---
 
-## 📁 Cấu Trúc Tài Liệu
+## 📁 Documentation Structure
 
 ```
 Flight_Booking_System_Documentation/
-├── 01_BRD.pdf                    # Tài liệu yêu cầu kinh doanh
-├── 02_SRS.pdf                    # Thông số kỹ thuật phần mềm
-├── 03_User_Stories.pdf           # 15 user stories chi tiết
-├── 04_Diagrams.pdf               # Biểu đồ kiến trúc
-└── README.md                     # Tài liệu này
+├── 01_BRD.pdf                    # Business requirements document
+├── 02_SRS.pdf                    # Software requirements specification
+├── 03_User_Stories.pdf           # 15 detailed user stories
+├── 04_Diagrams.pdf               # Architecture diagrams
+└── README.md                     # This document
 ```
 
 ---
 
-## 📄 Chi Tiết Tài Liệu
+## 📄 Document Details
 
 ### 1️⃣ BRD (Business Requirements Document) - `01_BRD.pdf`
 
-**Nội dung chính:**
-- Tóm tắt điều hành
-- 3 User Personas (Sarah - nhân viên công tác, John - du khách, Maria - chủ công ty du lịch)
-- 6 Mục tiêu kinh doanh
-- 8 Quy tắc kinh doanh
-- 7 Use Cases chính
+**Main content:**
+- Executive summary
+- 3 user personas (Sarah - business traveler, John - tourist, Maria - travel agency owner)
+- 6 business objectives
+- 8 business rules
+- 7 main use cases
 
-**Trang:** 16 trang
+**Pages:** 16
 
 ---
 
 ### 2️⃣ SRS (Software Requirements Specification) - `02_SRS.pdf`
 
-**Nội dung chính:**
+**Main content:**
 
-**Yêu Cầu Chức Năng (13 features):**
-- FR01: Đăng ký & Đăng nhập
-- FR02: Tìm kiếm chuyến bay
-- FR03: Lọc & Sắp xếp
-- FR04: Xem chi tiết chuyến bay
-- FR05: Chọn ghế
-- FR06: Nhập thông tin hành khách
-- FR07: Xem bảng giá
-- FR08: Xử lý thanh toán
-- FR09: Xác nhận đặt vé
-- FR10: Quản lý đặt vé
-- FR11: Sửa đổi đặt vé
-- FR12: Hủy đặt vé
-- FR13: Thông báo & Nhắc nhở
+**Functional Requirements (13 features):**
+- FR01: Registration & Login
+- FR02: Flight Search
+- FR03: Filter & Sort
+- FR04: View Flight Details
+- FR05: Seat Selection
+- FR06: Passenger Information Entry
+- FR07: View Price Breakdown
+- FR08: Payment Processing
+- FR09: Booking Confirmation
+- FR10: Booking Management
+- FR11: Booking Modification
+- FR12: Booking Cancellation
+- FR13: Notifications & Reminders
 
-**Yêu Cầu Phi Chức Năng:**
-- **Hiệu suất:** < 3s tìm kiếm, < 2s lọc, 1000+ users
-- **Bảo mật:** HTTPS, PCI DSS Level 1, AES-256 encryption
-- **Độ tin cậy:** 99.9% uptime, backup 6h
-- **Khả năng mở rộng:** Horizontal scaling, CDN, Redis cache
-- **Tính khả dụng:** WCAG 2.1 AA, 3 ngôn ngữ (Anh, Việt, Thái)
+**Non-Functional Requirements:**
+- **Performance:** < 3s search, < 2s filtering, 1000+ users
+- **Security:** HTTPS, PCI DSS Level 1, AES-256 encryption
+- **Reliability:** 99.9% uptime, 6-hour backups
+- **Scalability:** Horizontal scaling, CDN, Redis cache
+- **Usability:** WCAG 2.1 AA, 3 languages (English, Vietnamese, Thai)
 
-**Trang:** 16 trang
+**Pages:** 16
 
 ---
 
 ### 3️⃣ User Stories - `03_User_Stories.tex`
 
-**15 User Stories với Acceptance Criteria:**
+**15 user stories with acceptance criteria:**
 
-| ID | Tiêu đề | Độ ưu tiên | Points |
-|----|---------|-----------|--------|
-| US001 | Tìm kiếm chuyến bay | CRITICAL | 8 |
-| US002 | Lọc kết quả tìm kiếm | CRITICAL | 5 |
-| US003 | Sắp xếp kết quả | HIGH | 3 |
-| US004 | Xem chi tiết chuyến bay | CRITICAL | 5 |
-| US005 | Chọn ghế máy bay | HIGH | 8 |
-| US006 | Nhập thông tin hành khách | CRITICAL | 8 |
-| US007 | Xem bảng giá | CRITICAL | 3 |
-| US008 | Thanh toán | CRITICAL | 13 |
-| US009 | Nhận xác nhận đặt vé | CRITICAL | 5 |
-| US010 | Xem danh sách đặt vé | HIGH | 5 |
-| US011 | Xem chi tiết đặt vé | HIGH | 5 |
-| US012 | Sửa đổi đặt vé | MEDIUM | 13 |
-| US013 | Hủy đặt vé | HIGH | 8 |
-| US014 | Nhận thông báo chuyến bay | MEDIUM | 5 |
-| US015 | Đặt cảnh báo giá | MEDIUM | 8 |
+| ID | Title | Priority | Points |
+|----|-------|----------|--------|
+| US001 | Search flights | CRITICAL | 8 |
+| US002 | Filter search results | CRITICAL | 5 |
+| US003 | Sort results | HIGH | 3 |
+| US004 | View flight details | CRITICAL | 5 |
+| US005 | Select aircraft seat | HIGH | 8 |
+| US006 | Enter passenger information | CRITICAL | 8 |
+| US007 | View price breakdown | CRITICAL | 3 |
+| US008 | Make payment | CRITICAL | 13 |
+| US009 | Receive booking confirmation | CRITICAL | 5 |
+| US010 | View booking list | HIGH | 5 |
+| US011 | View booking details | HIGH | 5 |
+| US012 | Modify booking | MEDIUM | 13 |
+| US013 | Cancel booking | HIGH | 8 |
+| US014 | Receive flight notifications | MEDIUM | 5 |
+| US015 | Set price alerts | MEDIUM | 8 |
 
-**Tổng:** 102 Story Points | **Trang:** 13 trang
+**Total:** 102 Story Points | **Pages:** 13
 
 ---
 
 ### 4️⃣ Diagrams - `04_Diagrams.tex`
 
-**Bao gồm 8 biểu đồ:**
+**Includes 8 diagrams:**
 
-1. **System Flowchart** - Luồng hoạt động chính từ bắt đầu đến kết thúc
-2. **BPMN Diagram** - Sơ đồ quy trình kinh doanh chi tiết
-3. **DFD Level 0** - Context diagram (khách hàng ↔ hệ thống ↔ hãng)
-4. **DFD Level 1** - 6 processes với 5 data stores
-5. **Use Case Diagram** - 9 use cases chính
-6. **Wireframe 01** - Giao diện tìm kiếm chuyến bay
-7. **Wireframe 02** - Giao diện nhập thông tin & thanh toán
-8. **Wireframe 03** - Giao diện xác nhận đặt vé
+1. **System Flowchart** - Main workflow from start to finish
+2. **BPMN Diagram** - Detailed business process diagram
+3. **DFD Level 0** - Context diagram (customer ↔ system ↔ airline)
+4. **DFD Level 1** - 6 processes with 5 data stores
+5. **Use Case Diagram** - 9 main use cases
+6. **Wireframe 01** - Flight search interface
+7. **Wireframe 02** - Information entry & payment interface
+8. **Wireframe 03** - Booking confirmation interface
 
-**Trang:** 10 trang
+**Pages:** 10
 
-## 📝 Thứ Tự Đọc Khuyến Nghị
+## 📝 Recommended Reading Order
 
 ```
-1️⃣  README.md (tài liệu này) ← Bắt đầu ở đây
+1️⃣  README.md (this document) ← Start here
     ↓
-2️⃣  01_BRD.tex (Hiểu nhu cầu kinh doanh)
+2️⃣  01_BRD.pdf (Understand the business needs)
     ↓
-3️⃣  02_SRS.tex (Yêu cầu kỹ thuật chi tiết)
+3️⃣  02_SRS.pdf (Detailed technical requirements)
     ↓
-4️⃣  03_User_Stories.tex (Các chức năng cụ thể)
+4️⃣  03_User_Stories.pdf (Specific features)
     ↓
-5️⃣  04_Diagrams.tex (Hình ảnh hóa kiến trúc)
+5️⃣  04_Diagrams.pdf (Architecture visualization)
 ```
 
-## 📞 Hỗ trợ & Liên Hệ
+## 👤 Author
 
-- **Công nghệ:** Overleaf, TikZ (diagrams), Draw.io, Figma
-- **Ngôn ngữ:** Tiếng Việt
-- **Phiên bản:** 1.0
-- **Ngày tạo:** Tháng 4, 2026
+- **Name:** Tran Thi Thuy Tien
+- **Role:** IT Business Analyst
+- **Contact:** [LinkedIn](https://www.linkedin.com/in/ttttien1003)
+
+## 📌 Document Status
+
+- **Version:** 1.0
+- **Status:** Final
+- **Language**: Vietnamese
+- **Last updated:** April 2026
+
+## 🔍 Scope & Assumptions
+
+- **In scope:** Flight search, booking, payment, booking management, notifications.
+- **Out of scope:** Hotel/car rental booking, loyalty programs, mobile native apps.
+- **Assumptions:** Airline data is provided through a third-party API; payment is handled by a PCI DSS-compliant gateway.
+
+## 📚 Glossary
+
+| Term | Meaning |
+|------|---------|
+| BRD | Business Requirements Document |
+| SRS | Software Requirements Specification |
+| DFD | Data Flow Diagram |
+| BPMN | Business Process Model and Notation |
+| FR | Functional Requirement |
 
 ---
 
 ## 📄 License
 
-Tài liệu này được tạo cho mục đích giáo dục và xin việc.
+This documentation was created for educational and job-application purposes only. It is a fictional case study and is not intended for commercial use.
